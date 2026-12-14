@@ -1,3 +1,6 @@
 *.skill
 __pycache__/
 *_clean.*
+*.tmp~
+build/
+*.egg-info/

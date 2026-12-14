@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: pip install . && ai-trace-cleaner --version
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean file passes
+        uses: ./
+        with:
+          path: examples/letter_after.txt
+      - name: AI file fails
+        id: dirty
+        continue-on-error: true
+        uses: ./
+        with:
+          path: examples/letter_before.txt
+      - if: steps.dirty.outcome != 'failure'
+        run: exit 1

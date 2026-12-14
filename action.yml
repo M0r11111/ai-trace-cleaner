@@ -1,0 +1,22 @@
+name: AI Trace Cleaner
+description: Fail the build if files contain invisible characters, ChatGPT artifacts, AI utm tags or AI generator metadata.
+author: M0r11111
+branding:
+  icon: eye-off
+  color: orange
+inputs:
+  path:
+    description: Files or folders to check (space-separated)
+    default: "."
+  args:
+    description: Extra arguments for clean_text.py
+    default: "--check"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ATC_PATH: ${{ inputs.path }}
+        ATC_ARGS: ${{ inputs.args }}
+        ATC_SCRIPT: ${{ github.action_path }}/ai-trace-cleaner/scripts/clean_text.py
+      run: python3 "$ATC_SCRIPT" $ATC_PATH $ATC_ARGS

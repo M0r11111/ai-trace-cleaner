@@ -1,0 +1,10 @@
+- id: ai-trace-cleaner
+  name: Remove AI traces (invisible chars, ChatGPT artifacts, AI utm tags)
+  entry: ai-trace-cleaner --in-place --no-style
+  language: python
+  types: [text]
+- id: ai-trace-cleaner-check
+  name: Check for AI traces (no changes)
+  entry: ai-trace-cleaner --check
+  language: python
+  types: [text]
