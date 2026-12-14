@@ -1,0 +1,3 @@
+*.skill
+__pycache__/
+*_clean.*
