@@ -149,7 +149,7 @@ repos:
 ### As a GitHub Action
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v5
 - uses: M0r11111/ai-trace-cleaner@v1.1.0
   with:
     path: docs README.md
